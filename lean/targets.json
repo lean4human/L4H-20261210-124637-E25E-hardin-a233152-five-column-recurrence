@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124637-E25E-hardin-a233152-five-column-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$ in which no horizontal or antidiagonal neighboring pair has values that sum to $2$.\n\nDoes the empirical recurrence in OEIS A233152 hold for every integer $n\\ge 3$?\n$$\na(n)=15a(n-1)-18a(n-2).\n$$",
+          "title": "Hardin's five-column recurrence for OEIS A233152",
+          "value": "Two initial values and an order-two recurrence determine the exact counts at every positive height for these locally constrained five-column arrays."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $n\\times 5$ 数组的个数。每个格子的值属于 $\\{0,1,2\\}$，且水平或反对角线方向相邻的两个格子的值之和均不等于 $2$。\n\nOEIS A233152 给出的经验递推是否对每个整数 $n\\ge 3$ 成立？\n$$\na(n)=15a(n-1)-18a(n-2).\n$$",
+          "title": "Hardin 的五列数组递推猜想（OEIS A233152）",
+          "value": "两个初值和一条二阶递推即可确定这种带局部相邻限制的五列数组在任意正整数高度上的精确计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A233152, FORMULA, first line (“Empirical: a(n) = 15*a(n-1) - 18*a(n-2).”), with the array definition in NAME and starting index 1 in OFFSET.",
+        "path": "README.md",
+        "prior_credit": "Hardin’s OEIS entry records the empirical recurrence. TrureTuring contributors prove it for every height at least three in HardinA233152Column.result at the cited pinned revision.",
+        "revision": "98d55ed90974f1e05db4560ae0f6145279f16492",
+        "sha256": "4fe8fecc9af8e2400e26ac082a79ba4055f508ef670483935a1008f81b8a860e"
+      },
+      "state": "preparing",
+      "target_digest": "6469e1cbebf0461ab758da9078fcc058f896de2da08b196daa329d59aa164701"
+    }
+  }
 }
