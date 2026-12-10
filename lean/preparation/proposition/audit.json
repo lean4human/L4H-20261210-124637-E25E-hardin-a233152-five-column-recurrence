@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The auxiliary count has type ℕ → ℕ. The displayed recurrence uses only heights 1 and above, which agrees with the OFFSET.",
+      "clause": "array-count",
+      "conclusion": "The cardinality of the filtered Finset is the literal number of legal arrays. Each function represents one fixed placement of labels.",
+      "definitions": "Fin m × Fin 5 gives the cell positions and Fin 3 gives the labels 0, 1 and 2. Lean index i.val corresponds to the source index i.val + 1.",
+      "dependencies": "Finset.univ enumerates the finite function type, and filter uses hardinA233152Legal to select the arrays whose cardinality is taken.",
+      "hypotheses": "The finiteness and alphabet are built into the function type. The filter tests the two adjacency conditions on each candidate array.",
+      "nonvacuity": "The function with value zero at every cell satisfies both adjacency restrictions at each positive height.",
+      "quantifiers": "At each positive height m, the count ranges over every total function on the m indexed rows and five indexed columns.",
+      "scope_and_credit": "This is the width-five sequence in Hardin’s OEIS A233152 NAME and CROSSREFS, identified as column 5 of A233155.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In source coordinates, columns 4 and 5 are checked and column 5 has no successor. The condition also applies to arrays of height one.",
+      "clause": "horizontal-neighbors",
+      "conclusion": "Each horizontal pair must have sum different from two, which is equivalent to excluding an adjacent label equal to two minus the first label.",
+      "definitions": "The two applications of f have the same row and successive columns. Their Fin 3 values are added as natural numbers.",
+      "dependencies": "The clause is the first conjunct of hardinA233152Legal and is used when filtering the full set of arrays.",
+      "hypotheses": "The bound j.val + 1 < 5 makes the successor column valid, corresponding to source columns 1 through 4.",
+      "nonvacuity": "Every positive-height array has four horizontal bonds per row. A pair of zeros meets the restriction and a pair of ones violates it.",
+      "quantifiers": "For every row and each column with an in-bounds successor, Lean checks the horizontally adjacent pair at those two columns.",
+      "scope_and_credit": "Hardin’s NAME specifies horizontal adjacency. The frozen manuscript spells out the row and column ranges for that relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one the set of antidiagonal pairs is empty. At height two the four bonds between the first and second rows are checked.",
+      "clause": "antidiagonal-neighbors",
+      "conclusion": "The two labels on each such bond must have natural-number sum different from two, matching the complement exclusion in the source.",
+      "definitions": "The cells are in the current row at the successor column and in the successor row at the current column, giving the top-right to bottom-left relation.",
+      "dependencies": "The second conjunct of hardinA233152Legal is used by the count filter, together with the horizontal conjunct.",
+      "hypotheses": "The bounds i.val + 1 < n and j.val + 1 < 5 correspond to i < n and j < 5 for positive one-based indices.",
+      "nonvacuity": "At height two, the cells at source positions (1,2) and (2,1) are both valid. Setting both labels to one violates this condition.",
+      "quantifiers": "For every row with an in-bounds successor and every column with an in-bounds successor, Lean checks the corresponding antidiagonal pair.",
+      "scope_and_credit": "Hardin’s NAME specifies antidiagonal adjacency. The dossier and frozen manuscript give the same top-right to bottom-left coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the equality uses heights 3, 2 and 1. OFFSET starts at 1 and the source lists 48 and 648 as the first two counts.",
+      "clause": "integer-recurrence",
+      "conclusion": "The target asks for the equality with coefficients 15 and −18 at all valid heights, in the positive direction stated in the first FORMULA line.",
+      "definitions": "The three terms are the literal counts at m, m − 1 and m − 2. Lean casts each count to ℤ before multiplying or subtracting.",
+      "dependencies": "The proposition depends on hardinA233152Count with both adjacency restrictions and uses ordinary signed integer arithmetic.",
+      "hypotheses": "The count is fixed by the array definition, and the shift enforces the index range. There are no numerical assumptions on the recurrence input.",
+      "nonvacuity": "The universal parameter includes zero, so the first recurrence instance is required. All three count terms are defined there.",
+      "quantifiers": "Every natural input k gives exactly one source height m = k + 3. Every integer m at least three is reached by taking k = m − 3.",
+      "scope_and_credit": "The first FORMULA line records Hardin’s empirical recurrence. Barker’s later generating function is equivalent given the two listed initial values, and TrureTuring supplies the cited proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "284f80324bd71e6ac0e59517dc735ca51c26c5d4d03860467ebdef5908c1cd23",
+  "repository": "lean4human/L4H-20261210-124637-E25E-hardin-a233152-five-column-recurrence",
+  "reviewer_operation": "site-review--5OjKQ5QJqjaq83ZzGeVT7T911ROq0r9O_CyWdJBC_c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and A233152 together specify the array domain, the horizontal and antidiagonal complement exclusions, and the empirical two-term equality. All four parts are anchored in Target.lean. OFFSET and the displayed predecessors give minimum height three for the recurrence. The two initial values are listed source data. Barker’s generating function is an equivalent formulation with those values, and the neighboring OEIS entries have different varying dimensions or widths.",
+  "source_digest": "4fe8fecc9af8e2400e26ac082a79ba4055f508ef670483935a1008f81b8a860e",
+  "target_id": "proposition"
+}
