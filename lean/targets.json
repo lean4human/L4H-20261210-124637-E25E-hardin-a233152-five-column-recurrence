@@ -24,6 +24,30 @@
           "value": "两个初值和一条二阶递推即可确定这种带局部相邻限制的五列数组在任意正整数高度上的精确计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence starts at height three, so its predecessor counts have heights two and one. At height one the antidiagonal condition has no pairs and the horizontal conditions still apply.",
+        "correspondence": {
+          "conclusion": "At every height at least three, the count equals 15 times its immediate predecessor minus 18 times its second predecessor in the integers.",
+          "correspondence": "Adding one to each Fin index gives the manuscript’s one-based coordinates. Substituting m = k + 3 identifies all three Lean heights with their source indices.",
+          "definitions": "The literal count is the cardinality of legal functions Fin m × Fin 5 → Fin 3. The alphabet consists of the three values 0, 1 and 2.",
+          "hypotheses": "Each horizontal or antidiagonal neighboring pair must exclude sum two. The two successor bounds give exactly the neighboring pairs listed in the frozen manuscript.",
+          "reviewer": "site-review--5OjKQ5QJqjaq83ZzGeVT7T911ROq0r9O_CyWdJBC_c",
+          "scope": "The obligation is the width-five recurrence from A233152. The two initial values are source data, and the other widths and the rows of A233155 have separate propositions.",
+          "source_statement": "OEIS A233152 NAME defines the arrays, OFFSET starts the sequence at one, and the first FORMULA line gives the empirical recurrence with coefficients 15 and −18."
+        },
+        "dependencies": "The target imports Mathlib for finite cardinalities and integers. It defines the count internally. The separately credited solution cites HardinA233152Column.result at the pinned TrureTuring revision.",
+        "domains": "The height varies through positive integers for the source count, the width is fixed at five, the labels lie in Fin 3, and the recurrence uses ℤ.",
+        "evidence": {
+          "audit_sha256": "48de2629cd2c757e2cb693d544dedb2098344f1349ff830158e673dca1a6c061",
+          "owner_pull_request": 1,
+          "proposal_sha256": "284f80324bd71e6ac0e59517dc735ca51c26c5d4d03860467ebdef5908c1cd23"
+        },
+        "nonvacuity": "Every positive height admits the constant-zero array. The recurrence includes its first instance by taking the natural parameter to be zero.",
+        "preparer": "site-publication-98d55ed90974f1e05db4560ae0f6145279f16492",
+        "reviewer": "site-review--5OjKQ5QJqjaq83ZzGeVT7T911ROq0r9O_CyWdJBC_c",
+        "source_sha256": "4fe8fecc9af8e2400e26ac082a79ba4055f508ef670483935a1008f81b8a860e",
+        "target_digest": "6469e1cbebf0461ab758da9078fcc058f896de2da08b196daa329d59aa164701"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "98d55ed90974f1e05db4560ae0f6145279f16492",
         "sha256": "4fe8fecc9af8e2400e26ac082a79ba4055f508ef670483935a1008f81b8a860e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6469e1cbebf0461ab758da9078fcc058f896de2da08b196daa329d59aa164701"
     }
   }
