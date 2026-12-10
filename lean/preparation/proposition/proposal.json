@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$",
+      "id": "array-count",
+      "lean_fragment": "noncomputable def hardinA233152Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun f : Fin n × Fin 5 → Fin 3 => hardinA233152Legal f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(i,j),(i,j+1)$ for $1\\le i\\le n$ and $1\\le j<5$",
+      "id": "horizontal-neighbors",
+      "lean_fragment": "(∀ (i : Fin n) (j : Fin 5) (hj : j.val + 1 < 5),\n    (f (i, j)).val + (f (i, ⟨j.val + 1, hj⟩)).val ≠ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(i,j+1),(i+1,j)$ for $1\\le i<n$ and $1\\le j<5$",
+      "id": "antidiagonal-neighbors",
+      "lean_fragment": "(∀ (i : Fin n) (hi : i.val + 1 < n) (j : Fin 5) (hj : j.val + 1 < 5),\n    (f (i, ⟨j.val + 1, hj⟩)).val + (f (⟨i.val + 1, hi⟩, j)).val ≠ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the empirical recurrence in OEIS A233152 hold for every integer $n\\ge 3$?\n$$\na(n)=15a(n-1)-18a(n-2).\n$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (hardinA233152Count (n + 3) : ℤ) =\n    15 * (hardinA233152Count (n + 2) : ℤ) - 18 * (hardinA233152Count (n + 1) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-98d55ed90974f1e05db4560ae0f6145279f16492",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the literal count of labelled arrays and states the empirical recurrence as a signed integer equality at every height at least three.",
+      "credit": "R. H. Hardin’s OEIS A233152 records the empirical recurrence. TrureTuring contributors provide the formal proof in the cited fixed declaration.",
+      "motivation": "An order-two recurrence and the first two counts determine the number of legal five-column arrays at every positive height.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$ in which no horizontal or antidiagonal neighboring pair has values that sum to $2$.\n\nDoes the empirical recurrence in OEIS A233152 hold for every integer $n\\ge 3$?\n$$\na(n)=15a(n-1)-18a(n-2).\n$$",
+      "title": "Hardin's five-column recurrence for OEIS A233152"
+    },
+    "zh": {
+      "contribution": "形式化按格子位置和原有标号逐个计数，并将经验递推写成对所有至少为三的高度成立的整数等式。",
+      "credit": "R. H. Hardin 的 OEIS A233152 条目记录了经验递推，TrureTuring 贡献者在所引固定声明中给出形式化证明。",
+      "motivation": "二阶递推配合条目列出的两个初值，可以确定每个正整数高度上的合法五列数组个数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $n\\times 5$ 数组的个数。每个格子的值属于 $\\{0,1,2\\}$，且水平或反对角线方向相邻的两个格子的值之和均不等于 $2$。\n\nOEIS A233152 给出的经验递推是否对每个整数 $n\\ge 3$ 成立？\n$$\na(n)=15a(n-1)-18a(n-2).\n$$",
+      "title": "Hardin 的五列数组递推猜想（OEIS A233152）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124637-E25E-hardin-a233152-five-column-recurrence",
+  "review_scope": {
+    "boundary_cases": "The recurrence starts at height three, so its predecessor counts have heights two and one. At height one the antidiagonal condition has no pairs and the horizontal conditions still apply.",
+    "correspondence": {
+      "conclusion": "At every height at least three, the count equals 15 times its immediate predecessor minus 18 times its second predecessor in the integers.",
+      "correspondence": "Adding one to each Fin index gives the manuscript’s one-based coordinates. Substituting m = k + 3 identifies all three Lean heights with their source indices.",
+      "definitions": "The literal count is the cardinality of legal functions Fin m × Fin 5 → Fin 3. The alphabet consists of the three values 0, 1 and 2.",
+      "hypotheses": "Each horizontal or antidiagonal neighboring pair must exclude sum two. The two successor bounds give exactly the neighboring pairs listed in the frozen manuscript.",
+      "reviewer": "site-review--5OjKQ5QJqjaq83ZzGeVT7T911ROq0r9O_CyWdJBC_c",
+      "scope": "The obligation is the width-five recurrence from A233152. The two initial values are source data, and the other widths and the rows of A233155 have separate propositions.",
+      "source_statement": "OEIS A233152 NAME defines the arrays, OFFSET starts the sequence at one, and the first FORMULA line gives the empirical recurrence with coefficients 15 and −18."
+    },
+    "dependencies": "The target imports Mathlib for finite cardinalities and integers. It defines the count internally. The separately credited solution cites HardinA233152Column.result at the pinned TrureTuring revision.",
+    "domains": "The height varies through positive integers for the source count, the width is fixed at five, the labels lie in Fin 3, and the recurrence uses ℤ.",
+    "nonvacuity": "Every positive height admits the constant-zero array. The recurrence includes its first instance by taking the natural parameter to be zero.",
+    "preparer": "site-publication-98d55ed90974f1e05db4560ae0f6145279f16492",
+    "reviewer": "site-review--5OjKQ5QJqjaq83ZzGeVT7T911ROq0r9O_CyWdJBC_c",
+    "source_sha256": "4fe8fecc9af8e2400e26ac082a79ba4055f508ef670483935a1008f81b8a860e",
+    "target_digest": "6469e1cbebf0461ab758da9078fcc058f896de2da08b196daa329d59aa164701"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A233152, FORMULA, first line (“Empirical: a(n) = 15*a(n-1) - 18*a(n-2).”), with the array definition in NAME and starting index 1 in OFFSET.",
+    "path": "README.md",
+    "prior_credit": "Hardin’s OEIS entry records the empirical recurrence. TrureTuring contributors prove it for every height at least three in HardinA233152Column.result at the cited pinned revision.",
+    "revision": "98d55ed90974f1e05db4560ae0f6145279f16492",
+    "sha256": "4fe8fecc9af8e2400e26ac082a79ba4055f508ef670483935a1008f81b8a860e"
+  },
+  "source_digest": "4fe8fecc9af8e2400e26ac082a79ba4055f508ef670483935a1008f81b8a860e",
+  "sources": {
+    "README.md": {
+      "sha256": "4fe8fecc9af8e2400e26ac082a79ba4055f508ef670483935a1008f81b8a860e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Horizontal and antidiagonal neighbors have value sum different from two. -/\ndef hardinA233152Legal {n : ℕ} (f : Fin n × Fin 5 → Fin 3) : Prop :=\n  (∀ (i : Fin n) (j : Fin 5) (hj : j.val + 1 < 5),\n    (f (i, j)).val + (f (i, ⟨j.val + 1, hj⟩)).val ≠ 2) ∧\n  (∀ (i : Fin n) (hi : i.val + 1 < n) (j : Fin 5) (hj : j.val + 1 < 5),\n    (f (i, ⟨j.val + 1, hj⟩)).val + (f (⟨i.val + 1, hi⟩, j)).val ≠ 2)\n\n/-- Count every legal array of height n and width five. -/\nnoncomputable def hardinA233152Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun f : Fin n × Fin 5 → Fin 3 => hardinA233152Legal f)).card\n\n/-- OEIS A233152, FORMULA. The first left-hand index is three. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (hardinA233152Count (n + 3) : ℤ) =\n    15 * (hardinA233152Count (n + 2) : ℤ) - 18 * (hardinA233152Count (n + 1) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "6469e1cbebf0461ab758da9078fcc058f896de2da08b196daa329d59aa164701"
+  },
+  "target_id": "proposition"
+}
