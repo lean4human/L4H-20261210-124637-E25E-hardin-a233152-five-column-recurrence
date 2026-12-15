@@ -14,13 +14,7 @@ private theorem hardinA233152Count_eq (n : ℕ) :
     unfold hardinA233152Legal HardinA233155RowTransfer.Legal
       HardinA233155RowTransfer.rowLegal HardinA233155RowTransfer.compatible
     exact Iff.rfl
-  constructor
-  · intro hf
-    refine Finset.mem_filter.mpr ⟨Finset.mem_univ f, ?_⟩
-    exact legal_iff.mp (Finset.mem_filter.mp hf).2
-  · intro hf
-    refine Finset.mem_filter.mpr ⟨Finset.mem_univ f, ?_⟩
-    exact legal_iff.mpr (Finset.mem_filter.mp hf).2
+  simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using legal_iff
 
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
